@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3550F0">
+<title>Ora dell'Informatica 2026 · I.C. Gottolengo</title>
+<link rel="icon" href="/pannello-ic/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Outfit";src:url("/assets/Outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* Layout: intestazione compatta, pillole per le fasce, schede "consigliate" grandi e elenco compatto delle altre */
+:root{
+  --bg:#F6F7F9; --card:#FFFFFF; --ink:#14181F; --muted:#5A6371; --line:#E2E5EB;
+  --accent:#3550F0; --accent-soft:#E9EDFE; --warm:#E8590C; --warm-soft:#FFEBDD;
+  --ai:#0B7A5A; --ai-soft:#DDF4EC; --shadow:0 1px 2px rgba(20,24,31,.05),0 6px 18px rgba(20,24,31,.05);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --head:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not(.stampa){
+    --bg:#0E1116; --card:#171B22; --ink:#EEF1F6; --muted:#9AA4B2; --line:#2A303A;
+    --accent:#8CA0FF; --accent-soft:#222A4D; --warm:#FF9B5E; --warm-soft:#3B2517;
+    --ai:#4FD1A5; --ai-soft:#12362C; --shadow:none; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--head);font-size:clamp(26px,4.6vw,40px);line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--warm)}
+.when{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.when svg{width:18px;height:18px;stroke:var(--accent)}
+#qrbox{display:none}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
+.how svg{flex:none;width:22px;height:22px;stroke:var(--accent);margin-top:1px}
+.how b{color:var(--ink);font-weight:600}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:var(--bg)}
+nav.tabs button{font:inherit;font-family:var(--head);font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+nav.tabs button:hover{border-color:var(--accent);transform:translateY(-1px)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not(.stampa) nav.tabs button[aria-selected="true"]{color:#0E1116}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.intro{margin:18px 0 6px;color:var(--muted);max-width:68ch}
+h2{font-family:var(--head);font-size:16px;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+h2 svg{width:18px;height:18px;stroke:var(--warm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;box-shadow:var(--shadow);min-width:0;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .t{font-family:var(--head);font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+.card .d{margin:0;color:var(--muted);font-size:14.5px}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--accent)}
+.card .go svg{width:16px;height:16px;stroke:currentColor}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--accent-soft);color:var(--accent)}
+.tag.new{background:var(--warm-soft);color:var(--warm)}
+.tag.ai{background:var(--ai-soft);color:var(--ai)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;font-weight:500;font-size:15px;min-width:0;transition:border-color .15s,background .15s}
+.row:hover{border-color:var(--accent)}
+.row span.n{min-width:0;overflow-wrap:anywhere}
+.row small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.row svg{flex:none;width:16px;height:16px;stroke:var(--muted)}
+.note{margin-top:26px;background:var(--accent-soft);border-radius:18px;padding:14px 18px;font-size:14.5px}
+.note a{font-weight:600}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── Modalità stampa (PDF A4): tutte le fasce una dopo l'altra, senza pillole ── */
+@page{size:A4;margin:11mm 12mm}
+.stampa{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stampa body{background:#fff;padding:0;font-size:12.5px;line-height:1.4}
+.stampa .wrap{max-width:none}
+.stampa nav.tabs{display:none}
+.stampa header{margin-bottom:12px;align-items:center}
+.stampa h1{font-size:26px}
+.stampa .eyebrow{font-size:10.5px}
+.stampa .when{font-size:12px;padding:6px 12px}
+.stampa #qrbox{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted);max-width:190px;line-height:1.25}
+.stampa #qrbox img{width:74px;height:74px;flex:none}
+.stampa .how{margin-bottom:6px;gap:8px}
+.stampa .how li{padding:9px 11px;font-size:11.5px;border-radius:12px}
+.stampa .how svg{width:17px;height:17px}
+.stampa .fascia{break-inside:avoid;margin-top:10px}
+.stampa .fascia + .fascia{margin-top:14px}
+.stampa h2.ft{font-size:17px;margin:0 0 2px;color:var(--accent)}
+.stampa h2{font-size:12.5px;margin:9px 0 6px}
+.stampa .intro{margin:0 0 4px;font-size:11.5px}
+.stampa .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.stampa .card{padding:11px 12px;border-radius:13px;box-shadow:none;gap:6px}
+.stampa .card .t{font-size:13.5px}
+.stampa .card .d{font-size:10.8px;line-height:1.3}
+.stampa .card .go{font-size:10.5px}
+.stampa .card .go svg{width:12px;height:12px}
+.stampa .tag{font-size:9px;padding:2px 7px}
+.stampa .list{grid-template-columns:repeat(2,1fr);gap:5px}
+.stampa .row{padding:6px 10px;font-size:11.5px;border-radius:9px}
+.stampa .row small{font-size:9.5px}
+.stampa .row svg{width:12px;height:12px}
+.stampa .note{margin-top:12px;font-size:11px;padding:9px 12px;border-radius:12px}
+.stampa footer{margin-top:12px;font-size:10px;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <p class="eyebrow">Istituto Comprensivo di Gottolengo</p>
+    <h1>La settimana dell'<em>Ora dell'InformaticA</em></h1>
+  </div>
+  <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>14 – 20 dicembre 2026</span>
+  <div id="qrbox"></div>
+</header>
+
+<ul class="how">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b>Un'ora, nessun prerequisito.</b> Bastano la Digital Board e la connessione a internet.</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><b>Scegli la classe</b> qui sotto: in cima trovi le 3 attività consigliate.</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span><b>Clicca e parti.</b> L'attività si apre sul sito Programma il Futuro, in una nuova scheda.</span></li>
+</ul>
+
+<nav class="tabs" role="tablist" aria-label="Scegli la classe" id="tabs"></nav>
+<div id="panel" role="tabpanel"></div>
+
+<p class="note">Se finite in anticipo: altre attività, anche sull'Intelligenza Artificiale, su <a href="https://hourofai.org/it/activities" target="_blank" rel="noopener">Hour of AI</a>.</p>
+
+<footer>
+  <span>A cura dell'Animatore Digitale · I.C. Gottolengo · A.S. 2026/27</span>
+  <span>IL CODING È PER TUTTI, PROPRIO COME LA SCUOLA!</span>
+</footer>
+</div>
+
+<script>
+var B='https://programmailfuturo.it/come/', OI=B+'ora-dell-informatica/', VL=B+'primaria/vecchie-lezioni-tecnologiche/';
+var ORA="Un'ora di attività.";
+var A={
+ labirinto:{t:"Il Labirinto",u:OI+'il-labirinto',d:"Prima conoscenza con l'ambiente e con i concetti alla base di ogni linguaggio di programmazione.",g:[]},
+ c1l4:{t:"Labirinto: sequenze",u:VL+'corso-1/lezione-4',d:"Corso 1 · lezione 4",g:[]},
+ c1l5:{t:"Labirinto: correzione di errori",u:VL+'corso-1/lezione-5',d:"Corso 1 · lezione 5",g:[]},
+ c1l13:{t:"Labirinto: cicli",u:VL+'corso-1/lezione-13',d:"Corso 1 · lezione 13",g:[]},
+ c2l3:{t:"Labirinto: sequenze",u:VL+'corso-2/lezione-3',d:"Corso 2 · lezione 3",g:[]},
+ c2l8:{t:"Ape: cicli",u:VL+'corso-2/lezione-8',d:"Corso 2 · lezione 8",g:[]},
+ c2l11:{t:"Artista: correzione di errori",u:VL+'corso-2/lezione-11',d:"Corso 2 · lezione 11",g:[]},
+ c3l3:{t:"Artista: sequenze e cicli",u:VL+'corso-3/lezione-3',d:"Corso 3 · lezione 3",g:[]},
+ c3l7:{t:"Ape: istruzioni condizionali",u:VL+'corso-3/lezione-7',d:"Corso 3 · lezione 7",g:[]},
+ c3l8:{t:"Labirinto: istruzioni condizionali",u:VL+'corso-3/lezione-8',d:"Corso 3 · lezione 8",g:[]},
+ crea:{t:"Crea il tuo gioco",u:OI+'crea-il-tuo-gioco',d:"Si costruisce un gioco. Un po' di Intelligenza Artificiale, in modo guidato e sicuro, aiuta con la grafica.",g:['new','ai']},
+ mix:{t:"Mix & Move con l'IA",u:OI+'mix-n-move-con-l-ia',d:"Si scelgono ballerino e brano con l'IA generativa, poi si lavora sul codice.",g:['ai']},
+ musica:{t:"Introduzione al Laboratorio musicale",u:OI+'introduzione-laboratorio-musicale',d:"Si fa musica con i blocchi di codice, compreso un blocco «batteria IA».",g:['ai']},
+ ciao:{t:"Ciao Mondo",u:OI+'ciao-mondo',d:ORA,g:[]},
+ mc:{t:"Un'avventura con Minecraft",u:OI+'minecraft',d:ORA,g:[]},
+ oceania:{t:"Oceania",u:OI+'oceania',d:ORA,g:[]},
+ frozen:{t:"Frozen",u:OI+'frozen',d:ORA,g:[]},
+ poesia:{t:"L'arte della poesia",u:OI+'l-arte-della-poesia',d:ORA,g:[]},
+ epidemia:{t:"Simulazione di epidemia",u:OI+'simulazione-di-epidemia',d:ORA,g:[]},
+ iamare:{t:"L'Intelligenza Artificiale per il mare",u:OI+'intelligenza-artificiale-per-il-mare',d:"Si addestra un'IA a riconoscere i pesci.",g:['ai']},
+ lab:{t:"Laboratorio",u:OI+'laboratorio',d:ORA,g:[]},
+ flappy:{t:"Flappy Bird",u:OI+'flappy-bird',d:ORA,g:[]},
+ mcacq:{t:"Minecraft: viaggio acquatico",u:OI+'minecraft-viaggio-acquatico',d:ORA,g:[]},
+ sport:{t:"Programma il tuo sport",u:OI+'programma-tuo-sport',d:ORA,g:[]},
+ sw:{t:"Guerre Stellari",u:OI+'guerre-stellari',d:ORA,g:[]},
+ disney:{t:"Disney Infinity",u:OI+'disney-infinity',d:ORA,g:[]},
+ mcprog:{t:"Programma il tuo Minecraft",u:OI+'programma-il-tuo-minecraft',d:ORA,g:[]},
+ ballo:{t:"Ballando col codice",u:OI+'ballando-col-codice',d:ORA,g:[]},
+ app:{t:"Introduzione a Sviluppo App",u:OI+'introduzione-sviluppo-app',d:"Per le classi già esperte.",g:[]}
+};
+var F=[
+ {id:'infanzia',nome:"Infanzia",intro:"Attività da svolgere in gruppo sulla Digital Board.",top:['c1l4','c1l5','c1l13'],altre:['labirinto']},
+ {id:'classi-1-2',nome:"1ª e 2ª primaria",intro:"Lezioni guidate sul Labirinto: dalle sequenze ai cicli.",top:['c1l4','c1l5','c1l13'],altre:['labirinto']},
+ {id:'classe-3',nome:"3ª primaria",intro:"Giochi e lezioni guidate per cominciare.",top:['ciao','mc','crea'],altre:['labirinto','oceania','c2l3','c2l8']},
+ {id:'classi-4-5',nome:"4ª e 5ª primaria",intro:"Dai giochi alla prima Intelligenza Artificiale.",top:['crea','mix','frozen'],altre:['poesia','epidemia','ciao','iamare','lab','flappy','mcacq','musica','c2l3','c2l8','c2l11']},
+ {id:'secondaria',nome:"Secondaria di primo grado",intro:"Giochi, sport, musica e le prime app.",top:['crea','ballo','sw'],altre:['poesia','epidemia','sport','disney','mcprog','musica','app','c3l3','c3l7','c3l8']}
+];
+var I={
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+ go:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>',
+ list:'<svg style="stroke:var(--muted)" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
+};
+function tags(g){return g.length?'<div class="tags">'+g.map(function(x){return x==='new'?'<span class="tag new">Novità 2026</span>':'<span class="tag ai">Intelligenza Artificiale</span>'}).join('')+'</div>':''}
+function card(k){var a=A[k];return '<a class="card" href="'+a.u+'" target="_blank" rel="noopener">'+tags(a.g)+'<h3 class="t">'+a.t+'</h3><p class="d">'+a.d+'</p><span class="go">Apri l\'attività '+I.go+'</span></a>'}
+function row(k){var a=A[k];return '<a class="row" href="'+a.u+'" target="_blank" rel="noopener"><span class="n">'+a.t+(a.d.indexOf('Corso')===0?'<small>'+a.d+'</small>':'')+'</span>'+I.go+'</a>'}
+function corpo(f){
+  var h='<h2>'+I.star+'Le 3 consigliate</h2><div class="grid">'+f.top.map(card).join('')+'</div>';
+  if(f.altre.length){h+='<h2>'+I.list+'Tutte le altre</h2><div class="list">'+f.altre.map(row).join('')+'</div>'}
+  return h;
+}
+var STAMPA=document.documentElement.classList.contains('stampa')||/[?&]stampa/.test(location.search);
+function show(id){
+  var f=F.filter(function(x){return x.id===id})[0]||F[0];
+  document.getElementById('tabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.id===f.id)});
+  document.getElementById('panel').innerHTML='<p class="intro">'+f.intro+'</p>'+corpo(f);
+  try{history.replaceState(null,'','#'+f.id)}catch(e){}
+}
+(function(){
+  if(STAMPA){
+    document.documentElement.classList.add('stampa');
+    document.getElementById('panel').innerHTML=F.map(function(f){return '<section class="fascia"><h2 class="ft">'+f.nome+'</h2><p class="intro">'+f.intro+'</p>'+corpo(f)+'</section>'}).join('');
+    return;
+  }
+  var t=document.getElementById('tabs');
+  t.innerHTML=F.map(function(f){return '<button role="tab" data-id="'+f.id+'" aria-selected="false">'+f.nome+'</button>'}).join('');
+  t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.id)});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
