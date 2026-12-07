@@ -78,7 +78,10 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 .stampa body{background:#fff;padding:0;font-size:12.5px;line-height:1.4}
 .stampa .wrap{max-width:none}
 .stampa nav.tabs{display:none}
-.stampa header{margin-bottom:12px;align-items:center}
+.stampa header{margin-bottom:12px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"t qr" "w qr";gap:6px 16px;align-items:center}
+.stampa header > div:first-child{grid-area:t}
+.stampa .when{grid-area:w;justify-self:start}
+.stampa #qrbox{grid-area:qr}
 .stampa h1{font-size:26px}
 .stampa .eyebrow{font-size:10.5px}
 .stampa .when{font-size:12px;padding:6px 12px}
